@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eurovision 2026 - Vote</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: #080012;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: white;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 15% 50%, rgba(88, 28, 195, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 85% 20%, rgba(35, 55, 190, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 90%, rgba(60, 20, 160, 0.1) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: 50px 20px 40px;
+      margin-bottom: 10px;
+    }
+
+    .header-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: rgba(160, 140, 255, 0.6);
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #a78bfa, #7c3aed, #6366f1, #818cf8);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: headerGrad 6s ease infinite;
+      margin-bottom: 8px;
+    }
+
+    @keyframes headerGrad {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .header-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #7c3aed, transparent);
+      margin: 16px auto;
+    }
+
+    .header-sub {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 300;
+      letter-spacing: 3px;
+    }
+
+    /* ADMIN KEY */
+    .admin-key-btn {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.02);
+      color: rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+      cursor: pointer;
+      z-index: 100;
+      transition: all 0.3s;
+    }
+
+    .admin-key-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ADMIN MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #12001f;
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-box h2 {
+      font-family: 'Montserrat', sans-serif;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .modal-box .mdesc {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 0.85rem;
+      margin-bottom: 25px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      color: white;
+      font-size: 1rem;
+      font-family: 'Heebo', sans-serif;
+      text-align: center;
+      outline: none;
+      margin-bottom: 15px;
+      transition: border-color 0.3s;
+    }
+
+    .modal-box input:focus {
+      border-color: #7c3aed;
+    }
+
+    .modal-box input::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btns button {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-login {
+      background: #7c3aed;
+      color: white;
+    }
+
+    .btn-login:hover {
+      background: #6d28d9;
+    }
+
+    .btn-cancel {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-cancel:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-err {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* ADMIN PANEL */
+    .admin-panel {
+      display: none;
+      background: rgba(124, 58, 237, 0.06);
+      border: 1px solid rgba(124, 58, 237, 0.15);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .admin-panel.show {
+      display: block;
+    }
+
+    .ap-title {
+      font-family: 'Montserrat', sans-serif;
+      color: rgba(167, 139, 250, 0.8);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .ap-sub {
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.75rem;
+      margin-bottom: 16px;
+    }
+
+    .ap-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .ap-btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .ap-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .ap-start {
+      background: #059669;
+      color: white;
+    }
+
+    .ap-start:hover {
+      background: #047857;
+    }
+
+    .ap-stop {
+      background: #dc2626;
+      color: white;
+    }
+
+    .ap-stop:hover {
+      background: #b91c1c;
+    }
+
+    .ap-reset {
+      background: #d97706;
+      color: white;
+    }
+
+    .ap-reset:hover {
+      background: #b45309;
+    }
+
+    .ap-logout {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.8rem;
+    }
+
+    .ap-logout:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* STATUS */
+    .status-bar {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 8px 24px;
+      border-radius: 50px;
+    }
+
+    .status-pill.st-waiting {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.15);
+    }
+
+    .status-pill.st-open {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.15);
+    }
+
+    .status-pill.st-closed {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+    }
+
+    .st-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .st-dot.d-waiting {
+      background: #f59e0b;
+    }
+
+    .st-dot.d-open {
+      background: #10b981;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .st-dot.d-closed {
+      background: #ef4444;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* VOTED MESSAGE */
+    .voted-msg {
+      text-align: center;
+      padding: 16px;
+      margin-bottom: 25px;
+      background: rgba(52, 211, 153, 0.06);
+      border: 1px solid rgba(52, 211, 153, 0.12);
+      border-radius: 10px;
+      color: #34d399;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* WAITING */
+    .waiting-box {
+      text-align: center;
+      padding: 60px 20px;
+      display: none;
+    }
+
+    .waiting-box h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .waiting-box p {
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 0.95rem;
+    }
+
+    /* GRID */
+    .grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.35s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      background: rgba(124, 58, 237, 0.08);
+      border-color: rgba(124, 58, 237, 0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card.done {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .card-flag {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 3px;
+    }
+
+    .card-name-en {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.25);
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .card-hover {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px;
+      background: linear-gradient(transparent, rgba(124, 58, 237, 0.6));
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 0 0 14px 14px;
+    }
+
+    .card:hover .card-hover {
+      opacity: 1;
+    }
+
+    .card.done:hover .card-hover {
+      opacity: 0;
+    }
+
+    .card-hover span {
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+
+    /* RESULTS */
+    .results-box {
+      display: none;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .results-title {
+      font-family: 'Montserrat', sans-serif;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(167, 139, 250, 0.6);
+      margin-bottom: 8px;
+    }
+
+    .results-total {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .results-total span {
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .lb-row:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .lb-row:nth-child(1) {
+      background: rgba(255, 215, 0, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    .lb-row:nth-child(2) {
+      background: rgba(192, 192, 192, 0.04);
+      border: 1px solid rgba(192, 192, 192, 0.08);
+    }
+
+    .lb-row:nth-child(3) {
+      background: rgba(205, 127, 50, 0.04);
+      border: 1px solid rgba(205, 127, 50, 0.08);
+    }
+
+    .lb-rank {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 900;
+      min-width: 32px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .lb-row:nth-child(1) .lb-rank {
+      color: #fbbf24;
+    }
+
+    .lb-row:nth-child(2) .lb-rank {
+      color: #9ca3af;
+    }
+
+    .lb-row:nth-child(3) .lb-rank {
+      color: #d97706;
+    }
+
+    .lb-flag {
+      font-size: 1.6rem;
+      margin: 0 12px;
+    }
+
+    .lb-name {
+      flex: 1;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .lb-bar-wrap {
+      width: 80px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 2px;
+      margin-right: 14px;
+      overflow: hidden;
+    }
+
+    .lb-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #7c3aed, #818cf8);
+      border-radius: 2px;
+      transition: width 0.8s ease;
+    }
+
+    .lb-count {
+      font-family: 'Montserrat', sans-serif;
+      color: #a78bfa;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-width: 30px;
+      text-align: left;
+    }
+
+    /* TOAST */
+    .toast-wrap {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toast {
+      padding: 12px 28px;
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      animation: tIn 0.3s ease, tOut 0.3s ease 2.7s forwards;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast.ok {
+      background: rgba(5, 150, 105, 0.95);
+    }
+
+    .toast.bad {
+      background: rgba(220, 38, 38, 0.95);
+    }
+
+    .toast.note {
+      background: rgba(124, 58, 237, 0.95);
+    }
+
+    @keyframes tIn {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes tOut {
+      from {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: rgba(255, 255, 255, 0.15);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2.2rem;
+        letter-spacing: 3px;
+      }
+
+      .header-label {
+        font-size: 0.7rem;
+        letter-spacing: 5px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+
+      .card {
+        padding: 18px 12px;
+      }
+
+      .card-flag {
+        font-size: 2.4rem;
+      }
+
+      .card-name {
+        font-size: 0.95rem;
+      }
+
+      .card-name-en {
+        font-size: 0.65rem;
+      }
+
+      .ap-btn {
+        padding: 9px 16px;
+        font-size: 0.8rem;
+      }
+
+      .lb-bar-wrap {
+        display: none;
+      }
+
+      .lb-row {
+        padding: 8px 10px;
+      }
+
+      .lb-name {
+        font-size: 0.85rem;
+      }
+
+      .lb-flag {
+        font-size: 1.3rem;
+        margin: 0 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="toast-wrap" id="toasts"></div>
+  <button class="admin-key-btn" onclick="openLogin()">A</button>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <h2>ADMIN</h2>
+      <p class="mdesc">הכנס סיסמה</p>
+      <input type="password" id="pw" placeholder="סיסמה..." onkeydown="if(event.key==='Enter')doLogin()">
+      <div class="modal-btns">
+        <button class="btn-login" onclick="doLogin()">כניסה</button>
+        <button class="btn-cancel" onclick="closeLogin()">ביטול</button>
+      </div>
+      <div class="modal-err" id="pwErr">סיסמה שגויה</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <div class="header-label">Official Voting Platform</div>
+      <h1>EUROVISION 2026</h1>
+      <div class="header-line"></div>
+      <div class="header-sub">הצביעו למדינה האהובה עליכם</div>
+    </div>
+
+    <div class="admin-panel" id="ap">
+      <div class="ap-title">לוח בקרה</div>
+      <div class="ap-sub">גלוי רק למנהל</div>
+      <div class="ap-buttons">
+        <button class="ap-btn ap-start" onclick="doStart()">פתח הצבעה</button>
+        <button class="ap-btn ap-stop" onclick="doStop()">סגור ושלח תוצאות</button>
+        <button class="ap-btn ap-reset" onclick="doReset()">אפס הכל</button>
+        <button class="ap-btn ap-logout" onclick="doLogout()">התנתק</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div id="statusPill" class="status-pill st-waiting">
+        <span id="statusDot" class="st-dot d-waiting"></span>
+        <span id="statusTxt">ההצבעה טרם נפתחה</span>
+      </div>
+    </div>
+
+    <div class="voted-msg" id="votedMsg">ההצבעה שלך נקלטה בהצלחה, תודה!</div>
+
+    <div class="waiting-box" id="waitBox">
+      <h2>ההצבעה טרם נפתחה</h2>
+      <p>המתינו לפתיחת ההצבעה</p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="results-box" id="resBox">
+      <div class="results-title">תוצאות ההצבעה</div>
+      <div class="results-total">סה"כ הצבעות: <span id="rTotal">0</span></div>
+      <div id="resRows"></div>
+    </div>
+
+    <div class="footer">EUROVISION 2026 VOTING SYSTEM</div>
+  </div>
+
+  <script>
+    var PASSWORD = "YARR1976EURO2026ADMIN";
+    var WEBHOOK = "https://discord.com/api/webhooks/1511061685136265448/bq4cz0ap9_3fbVjil6W_N7bqjJNiNKeD7nN8uq4Nw5JbKvX8w-mNlAp2FmSEwVgUJiQF";
+    var C = [{
+        id: 1,
+        n: "\u05DE\u05DC\u05D8\u05D4",
+        e: "Malta",
+        f: "\uD83C\uDDF2\uD83C\uDDF9",
+        v: 0
+      },
+      {
+        id: 2,
+        n: "\u05E7\u05E8\u05D5\u05D0\u05D8\u05D9\u05D4",
+        e: "Croatia",
+        f: "\uD83C\uDDED\uD83C\uDDF7",
+        v: 0
+      },
+      {
+        id: 3,
+        n: "\u05D3\u05E0\u05DE\u05E8\u05E7",
+        e: "Denmark",
+        f: "\uD83C\uDDE9\uD83C\uDDF0",
+        v: 0
+      },
+      {
+        id: 4,
+        n: "\u05E9\u05D5\u05D5\u05D3\u05D9\u05D4",
+        e: "Sweden",
+        f: "\uD83C\uDDF8\uD83C\uDDEA",
+        v: 0
+      },
+      {
+        id: 5,
+        n: "\u05D0\u05D5\u05E1\u05D8\u05E8\u05DC\u05D9\u05D4",
+        e: "Australia",
+        f: "\uD83C\uDDE6\uD83C\uDDFA",
+        v: 0
+      },
+      {
+        id: 6,
+        n: "\u05D9\u05E9\u05E8\u05D0\u05DC",
+        e: "Israel",
+        f: "\uD83C\uDDEE\uD83C\uDDF1",
+        v: 0
+      },
+      {
+        id: 7,
+        n: "\u05E6\u05F3\u05DB\u05D9\u05D4",
+        e: "Czech Republic",
+        f: "\uD83C\uDDE8\uD83C\uDDFF",
+        v: 0
+      },
+      {
+        id: 8,
+        n: "\u05E8\u05D5\u05DE\u05E0\u05D9\u05D4",
+        e: "Romania",
+        f: "\uD83C\uDDF7\uD83C\uDDF4",
+        v: 0
+      },
+      {
+        id: 9,
+        n: "\u05D1\u05D5\u05DC\u05D2\u05E8\u05D9\u05D4",
+        e: "Bulgaria",
+        f: "\uD83C\uDDE7\uD83C\uDDEC",
+        v: 0
+      },
+      {
+        id: 10,
+        n: "\u05E4\u05D9\u05E0\u05DC\u05E0\u05D3",
+        e: "Finland",
+        f: "\uD83C\uDDEB\uD83C\uDDEE",
+        v: 0
+      },
+      {
+        id: 11,
+        n: "\u05D9\u05D5\u05D5\u05DF",
+        e: "Greece",
+        f: "\uD83C\uDDEC\uD83C\uDDF7",
+        v: 0
+      },
+      {
+        id: 12,
+        n: "\u05E7\u05E4\u05E8\u05D9\u05E1\u05D9\u05DF",
+        e: "Cyprus",
+        f: "\uD83C\uDDE8\uD83C\uDDFE",
+        v: 0
+      },
+      {
+        id: 13,
+        n: "\u05E6\u05E8\u05E4\u05EA",
+        e: "France",
+        f: "\uD83C\uDDEB\uD83C\uDDF7",
+        v: 0
+      },
+      {
+        id: 14,
+        n: "\u05D1\u05DC\u05D2\u05D9\u05D4",
+        e: "Belgium",
+        f: "\uD83C\uDDE7\uD83C\uDDEA",
+        v: 0
+      },
+      {
+        id: 15,
+        n: "\u05D2\u05E8\u05DE\u05E0\u05D9\u05D4",
+        e: "Germany",
+        f: "\uD83C\uDDE9\uD83C\uDDEA",
+        v: 0
+      },
+      {
+        id: 16,
+        n: "\u05DE\u05D5\u05DC\u05D3\u05D5\u05D1\u05D4",
+        e: "Moldova",
+        f: "\uD83C\uDDF2\uD83C\uDDE9",
+        v: 0
+      }
+    ];
+    var state = "waiting"; // waiting / open / closed
+    var voted = false;
+    var admin = false;
+    // --- LOAD / SAVE ---
+    function load() {
+      try {
+        var s = localStorage.getItem('ev26_s');
+        if (s) state = s;
+        var v = localStorage.getItem('ev26_v');
+        if (v) {
+          var d = JSON.parse(v);
+          for (var i = 0; i < C.length; i++) {
+            if (d[C[i].id] !== undefined) C[i].v = d[C[i].id];
+          }
+        }
+        if (localStorage.getItem('ev26_voted') === '1') voted = true;
+      } catch (e) {}
+    }
+
+    function save() {
+      var d = {};
+      for (var i = 0; i < C.length; i++) d[C[i].id] = C[i].v;
+      localStorage.setItem('ev26_v', JSON.stringify(d));
+      localStorage.setItem('ev26_s', state);
+    }
+    // --- TOAST ---
+    function toast(msg, type) {
+      var t = document.createElement('div');
+      t.className = 'toast ' + (type || 'note');
+      t.textContent = msg;
+      document.getElementById('toasts').appendChild(t);
+      setTimeout(function() {
+        t.remove();
+      }, 3100);
+    }
+    // --- WEBHOOK ---
+    function webhook(data) {
+      try {
+        var x = new XMLHttpRequest();
+        x.open("POST", WEBHOOK, true);
+        x.setRequestHeader("Content-Type", "application/json");
+        x.send(JSON.stringify(data));
+      } catch (e) {}
+    }
+    // --- ADMIN ---
+    function openLogin() {
+      document.getElementById('loginModal').classList.add('show');
+      document.getElementById('pw').value = '';
+      document.getElementById('pwErr').style.display = 'none';
+      setTimeout(function() {
+        document.getElementById('pw').focus();
+      }, 100);
+    }
+
+    function closeLogin() {
+      document.getElementById('loginModal').classList.remove('show');
+    }
+
+    function doLogin() {
+      if (document.getElementById('pw').value === PASSWORD) {
+        admin = true;
+        closeLogin();
+        document.getElementById('ap').classList.add('show');
+        toast('התחברת כמנהל', 'ok');
+      } else {
+        document.getElementById('pwErr').style.display = 'block';
+        document.getElementById('pw').value = '';
+        document.getElementById('pw').focus();
+      }
+    }
+
+    function doLogout() {
+      admin = false;
+      document.getElementById('ap').classList.remove('show');
+      toast('התנתקת', 'note');
+    }
+    // --- RENDER ---
+    function render() {
+      var pill = document.getElementById('statusPill');
+      var dot = document.getElementById('statusDot');
+      var txt = document.getElementById('statusTxt');
+      var waitBox = document.getElementById('waitBox');
+      var grid = document.getElementById('grid');
+      var resBox = document.getElementById('resBox');
+      var votedMsg = document.getElementById('votedMsg');
+      // hide all
+      waitBox.style.display = 'none';
+      grid.style.display = 'none';
+      resBox.style.display = 'none';
+      votedMsg.style.display = 'none';
+      if (state === 'waiting') {
+        pill.className = 'status-pill st-waiting';
+        dot.className = 'st-dot d-waiting';
+        txt.textContent = '\u05D4\u05D4\u05E6\u05D1\u05E2\u05D4 \u05D8\u05E8\u05DD \u05E0\u05E4\u05EA\u05D7\u05D4';
+        waitBox.style.display = 'block';
+      } else if (state === 'open') {
+        pill.className = 'status-pill st-open';
+        dot.className = 'st-dot d-open';
+        txt.textContent = '\u05D4\u05D4\u05E6\u05D1\u05E2\u05D4 \u05E4\u05EA\u05D5\u05D7\u05D4';
+        if (voted) {
+          votedMsg.style.display = 'block';
+        } else {
+          grid.style.display = 'grid';
+          buildGrid();
+        }
+      } else if (state === 'closed') {
+        pill.className = 'status-pill st-closed';
+        dot.className = 'st-dot d-closed';
+        txt.textContent = '\u05D4\u05D4\u05E6\u05D1\u05E2\u05D4 \u05D4\u05E1\u05EA\u05D9\u05D9\u05DE\u05D4';
+        resBox.style.display = 'block';
+        buildResults();
+      }
+    }
+
+    function buildGrid() {
+      var g = document.getElementById('grid');
+      g.innerHTML = '';
+      for (var i = 0; i < C.length; i++) {
+        (function(c) {
+          var d = document.createElement('div');
+          d.className = 'card';
+          d.innerHTML =
+            '<span class="card-flag">' + c.f + '</span>' +
+            '<div class="card-name">' + c.n + '</div>' +
+            '<div class="card-name-en">' + c.e + '</div>' +
+            '<div class="card-hover"><span>\u05D4\u05E6\u05D1\u05D9\u05E2\u05D5</span></div>';
+          d.onclick = function() {
+            doVote(c.id);
+          };
+          g.appendChild(d);
+        })(C[i]);
+      }
+    }
+
+    function buildResults() {
+      var sorted = C.slice().sort(function(a, b) {
+        return b.v - a.v;
+      });
+      var max = 1;
+      var total = 0;
+      for (var i = 0; i < sorted.length; i++) {
+        total += sorted[i].v;
+        if (sorted[i].v > max) max = sorted[i].v;
+      }
+      document.getElementById('rTotal').textContent = total;
+      var html = '';
+      for (var i = 0; i < sorted.length; i++) {
+        var pct = (sorted[i].v / max * 100);
+        html += '<div class="lb-row">' +
+          '<div class="lb-rank">' + (i + 1) + '</div>' +
+          '<div class="lb-flag">' + sorted[i].f + '</div>' +
+          '<div class="lb-name">' + sorted[i].n + '</div>' +
+          '<div class="lb-bar-wrap"><div class="lb-bar" style="width:' + pct + '%"></div></div>' +
+          '<div class="lb-count">' + sorted[i].v + '</div>' +
+          '</div>';
+      }
+      document.getElementById('resRows').innerHTML = html;
+    }
+    // --- VOTE ---
+    function doVote(id) {
+      if (state !== 'open') {
+        toast('\u05D4\u05D4\u05E6\u05D1\u05E2\u05D4 \u05E1\u05D2\u05D5\u05E8\u05D4', 'bad');
+        return;
+      }
+      if (voted) {
+        toast('\u05DB\u05D1\u05E8 \u05D4\u05E6\u05D1\u05E2\u05EA', 'bad');
+        return;
+      }
+      var country = null;
+      for (var i = 0; i < C.length; i++) {
+        if (C[i].id === id) {
+          country = C[i];
+          break;
+        }
+      }
+      if (!country) return;
+      country.v++;
+      voted = true;
+      localStorage.setItem('ev26_voted', '1');
+      save();
+      toast('\u05D4\u05E6\u05D1\u05E2\u05EA \u05DC' + country.n, 'ok');
+      webhook({
+        embeds: [{
+          title: "Eurovision 2026",
+          description: country.f + " **" + country.e + "** (" + country.n + ") \u05E7\u05D9\u05D1\u05DC\u05D4 \u05D4\u05E6\u05D1\u05E2\u05D4\n\u05E1\u05D4\"\u05DB: **" + country.v + "**",
+          color: 8151351,
+          timestamp: new Date().toISOString()
+        }]
+      });
+      render();
+    }
+    // --- ADMIN ACTIONS ---
+    function doStart() {
+      if (!admin) return;
+      state = 'open';
+      save();
+      render();
+      toast('\u05D4\u05D4\u05E6\u05D1\u05E2\u05D4 \u05E0\u05E4\u05EA\u05D7\u05D4', 'ok');
+      webhook({
+        embeds: [{
+          title: "Eurovision 2026 - \u05D4\u05D4\u05E6\u05D1\u05E2\u05D4 \u05E0\u05E4\u05EA\u05D7\u05D4",
+          description: "\u05D4\u05D4\u05E6\u05D1\u05E2\u05D4 \u05E4\u05EA\u05D5\u05D7\u05D4 \u05DB\u05E2\u05EA!\n\u05DC\u05DB\u05DC \u05DE\u05E9\u05EA\u05EA\u05E3 \u05D4\u05E6\u05D1\u05E2\u05D4 \u05D0\u05D7\u05EA \u05D1\u05DC\u05D1\u05D3.",
+          color: 3978041,
+          timestamp: new Date().toISOString()
+        }]
+      });
+    }
+
+    function doStop() {
+      if (!admin) return;
+      state = 'closed';
+      save();
+      render();
+      toast('\u05D4\u05D4\u05E6\u05D1\u05E2\u05D4 \u05E0\u05E1\u05D2\u05E8\u05D4 - \u05EA\u05D5\u05E6\u05D0\u05D5\u05EA \u05E0\u05E9\u05DC\u05D7\u05D5', 'note');
+      var sorted = C.slice().sort(function(a, b) {
+        return b.v - a.v;
+      });
+      var total = 0;
+      for (var i = 0; i < C.length; i++) total += C[i].v;
+      var txt = '';
+      for (var i = 0; i < sorted.length; i++) {
+        txt += (i + 1) + '. ' + sorted[i].f + ' **' + sorted[i].e + '** (' + sorted[i].n + ') - ' + sorted[i].v + ' \u05D4\u05E6\u05D1\u05E2\u05D5\u05EA\n';
+      }
+      var w = sorted[0];
+      webhook({
+        embeds: [{
+            title: "Eurovision 2026 - \u05EA\u05D5\u05E6\u05D0\u05D5\u05EA \u05E1\u05D5\u05E4\u05D9\u05D5\u05EA",
+            description: "\u05E1\u05D4\"\u05DB **" + total + "** \u05D4\u05E6\u05D1\u05E2\u05D5\u05EA",
+            color: 16766720,
+            timestamp: new Date().toISOString()
+          },
+          {
+            title: "\u05DE\u05E0\u05E6\u05D7\u05EA: " + w.f + " " + w.e + " (" + w.n + ")",
+            description: "**" + w.v + "** \u05D4\u05E6\u05D1\u05E2\u05D5\u05EA",
+            color: 15728894
+          },
+          {
+            title: "\u05D3\u05D9\u05E8\u05D5\u05D2 \u05DE\u05DC\u05D0",
+            description: txt,
+            color: 8151351,
+            footer: {
+              text: "\u05E1\u05D4\"\u05DB " + total + " \u05D4\u05E6\u05D1\u05E2\u05D5\u05EA | Eurovision 2026"
+            },
+            timestamp: new Date().toISOString()
+          }
+        ]
+      });
+    }
+
+    function doReset() {
+      if (!admin) return;
+      if (!confirm('\u05DC\u05D0\u05E4\u05E1 \u05D0\u05EA \u05DB\u05DC \u05D4\u05D4\u05E6\u05D1\u05E2\u05D5\u05EA?')) return;
+      for (var i = 0; i < C.length; i++) C[i].v = 0;
+      voted = false;
+      state = 'waiting';
+      localStorage.removeItem('ev26_voted');
+      save();
+      render();
+      toast('\u05D4\u05D4\u05E6\u05D1\u05E2\u05D5\u05EA \u05D0\u05D5\u05E4\u05E1\u05D5', 'note');
+      webhook({
+        embeds: [{
+          title: "Eurovision 2026 - \u05D0\u05D9\u05E4\u05D5\u05E1",
+          description: "\u05DB\u05DC \u05D4\u05D4\u05E6\u05D1\u05E2\u05D5\u05EA \u05D0\u05D5\u05E4\u05E1\u05D5.",
+          color: 14177041,
+          timestamp: new Date().toISOString()
+        }]
+      });
+    }
+    // --- INIT ---
+    load();
+    render();
+  </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
